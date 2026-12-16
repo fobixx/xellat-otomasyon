@@ -44,35 +44,59 @@ def seslendir(text, path):
     gTTS(text, lang="tr").save(str(path))
 
 
-# ---------------- Pexels ----------------
+# ---------------- Pixabay ----------------
 def klip_indir(sorgu, tohum, hedef):
     if MOCK:
-        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc2=size={W}x{H}:rate=30:duration=8",
+        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+             f"testsrc2=size={W}x{H}:rate=30:duration=8",
              "-pix_fmt", "yuv420p", str(hedef)])
         return
+
     import requests
+
+    if not KEY:
+        raise RuntimeError("PIXABAY_API_KEY bulunamadi! GitHub Secrets ayarini kontrol et.")
+
     for q in (sorgu, "dark night fog"):
-        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": KEY},
-                         params={"query": q, "orientation": "portrait", "size": "medium", "per_page": 15}, timeout=30)
+        r = requests.get(
+            "https://pixabay.com/api/videos/",
+            params={
+                "key": KEY,
+                "q": q,
+                "per_page": 15,
+                "safesearch": "true"
+            },
+            timeout=30
+        )
         r.raise_for_status()
+
         adaylar = []
-        for v in r.json().get("videos", []):
+        for v in r.json().get("hits", []):
             if v.get("duration", 0) < 5:
                 continue
-            dosyalar = [f for f in v["video_files"] if f.get("file_type") == "video/mp4" and f.get("width") and f.get("height")
-                        and f["height"] > f["width"] and f["height"] >= 1280]
+
+            videolar = v.get("videos", {})
+            dosyalar = [
+                f for f in videolar.values()
+                if f.get("url") and f.get("width") and f.get("height")
+                and f["height"] > f["width"]
+            ]
+
             if dosyalar:
                 f = min(dosyalar, key=lambda f: abs(f["height"] - 1920))
-                adaylar.append(f["link"])
+                adaylar.append(f["url"])
+
         if adaylar:
             random.Random(tohum).shuffle(adaylar)
             with requests.get(adaylar[0], stream=True, timeout=120) as d:
                 d.raise_for_status()
                 with open(hedef, "wb") as fh:
                     for parca in d.iter_content(1 << 20):
-                        fh.write(parca)
+                        if parca:
+                            fh.write(parca)
             return
-    raise RuntimeError("Pexels'te uygun video bulunamadi: " + sorgu)
+
+    raise RuntimeError("Pixabay'de uygun dikey video bulunamadi: " + sorgu)
 
 
 # ---------------- Altyazi (ASS) ----------------
