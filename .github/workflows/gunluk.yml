@@ -1,0 +1,29 @@
+name: Gunluk Video
+
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Gerekenleri kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install edge-tts gTTS requests
+      - name: Videoyu uret
+        run: python uret.py
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      - name: Videoyu kaydet
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: cikti/
