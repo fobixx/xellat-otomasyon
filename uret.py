@@ -45,64 +45,133 @@ def seslendir(text, path):
     gTTS(text, lang="tr").save(str(path))
 
 
-# ---------------- Pexels ----------------
-def klip_pixabay(sorgu, tohum, hedef):
+# ---------------- Video klipleri ----------------
+GECIS = 0.4          # klipler arasi yumusak gecis (saniye)
+KLIP_HEDEF = 5.0     # her klip yaklasik kac saniye gorunsun
+UYKU_SORGU = ["sleeping person night", "bedroom night dark", "moon clouds night", "dark hallway",
+              "window curtain night", "alarm clock night", "person lying in bed", "city night window"]
+GENEL_SORGU = ["moon clouds night", "fog forest night", "rain window night", "dark hallway",
+               "candle flame dark", "night sky stars", "city night lights", "dark clouds storm"]
+YASAK = ["astronaut", "spaceship", "space station", "cartoon", "animation", "christmas",
+         "green screen", "subscribe", "logo", "party", "beach", "wedding"]
+
+
+def pixabay_ara(q):
     import requests
-    for q in (sorgu, "dark night fog"):
-        r = requests.get("https://pixabay.com/api/videos/",
-                         params={"key": PIXABAY, "q": q, "per_page": 30, "safesearch": "true"}, timeout=30)
-        r.raise_for_status()
-        adaylar = []
-        for v in r.json().get("hits", []):
-            if v.get("duration", 0) < 5:
-                continue
-            vs = v.get("videos", {})
-            for boyut in ("large", "medium"):
-                f = vs.get(boyut)
-                if f and f.get("url") and f.get("height", 0) >= 720:
-                    adaylar.append(f["url"])
-                    break
-        if adaylar:
-            random.Random(tohum).shuffle(adaylar)
-            with requests.get(adaylar[0], stream=True, timeout=120) as d:
-                d.raise_for_status()
-                with open(hedef, "wb") as fh:
-                    for parca in d.iter_content(1 << 20):
-                        fh.write(parca)
-            return
-    raise RuntimeError("Pixabay'da uygun video bulunamadi: " + sorgu)
+    r = requests.get("https://pixabay.com/api/videos/",
+                     params={"key": PIXABAY, "q": q, "per_page": 30, "safesearch": "true"}, timeout=30)
+    r.raise_for_status()
+    sonuc = []
+    for v in r.json().get("hits", []):
+        if v.get("duration", 0) < 4:
+            continue
+        etiket = v.get("tags", "").lower()
+        for boyut in ("large", "medium"):
+            f = v.get("videos", {}).get(boyut)
+            if f and f.get("url") and f.get("height", 0) >= 720:
+                sonuc.append((v["id"], f["url"], etiket))
+                break
+    return sonuc
 
 
-def klip_indir(sorgu, tohum, hedef):
+def pexels_ara(q):
+    import requests
+    r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": KEY},
+                     params={"query": q, "orientation": "portrait", "size": "medium", "per_page": 15}, timeout=30)
+    r.raise_for_status()
+    sonuc = []
+    for v in r.json().get("videos", []):
+        if v.get("duration", 0) < 4:
+            continue
+        dosyalar = [f for f in v["video_files"] if f.get("file_type") == "video/mp4" and f.get("width")
+                    and f.get("height") and f["height"] > f["width"] and f["height"] >= 1280]
+        if dosyalar:
+            f = min(dosyalar, key=lambda f: abs(f["height"] - 1920))
+            sonuc.append((v["id"], f["link"], v.get("url", "").lower().replace("-", " ")))
+    return sonuc
+
+
+def indir(url, hedef):
+    import requests
+    with requests.get(url, stream=True, timeout=120) as d:
+        d.raise_for_status()
+        with open(hedef, "wb") as fh:
+            for parca in d.iter_content(1 << 20):
+                fh.write(parca)
+
+
+def klipleri_indir(konu, adet, tohum):
     if MOCK:
-        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc2=size={W}x{H}:rate=30:duration=8",
-             "-pix_fmt", "yuv420p", str(hedef)])
-        return
-    if not KEY and PIXABAY:
-        return klip_pixabay(sorgu, tohum, hedef)
-    import requests
-    for q in (sorgu, "dark night fog"):
-        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": KEY},
-                         params={"query": q, "orientation": "portrait", "size": "medium", "per_page": 15}, timeout=30)
-        r.raise_for_status()
-        adaylar = []
-        for v in r.json().get("videos", []):
-            if v.get("duration", 0) < 5:
-                continue
-            dosyalar = [f for f in v["video_files"] if f.get("file_type") == "video/mp4" and f.get("width") and f.get("height")
-                        and f["height"] > f["width"] and f["height"] >= 1280]
-            if dosyalar:
-                f = min(dosyalar, key=lambda f: abs(f["height"] - 1920))
-                adaylar.append(f["link"])
-        if adaylar:
-            random.Random(tohum).shuffle(adaylar)
-            with requests.get(adaylar[0], stream=True, timeout=120) as d:
-                d.raise_for_status()
-                with open(hedef, "wb") as fh:
-                    for parca in d.iter_content(1 << 20):
-                        fh.write(parca)
-            return
-    raise RuntimeError("Pexels'te uygun video bulunamadi: " + sorgu)
+        yollar = []
+        for i in range(adet):
+            p = GECICI / f"klip{i}.mp4"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                 f"testsrc2=size={W}x{H}:rate=30:duration=5", "-pix_fmt", "yuv420p", str(p)])
+            yollar.append(p)
+        return yollar
+    ara = pexels_ara if KEY else pixabay_ara
+    baslik = konu["baslik"].lower()
+    uyku = any(k in baslik for k in ("uyku", "uyur", "r\u00fcya", "kabus", "k\u00e2bus"))
+    sorgular = list(dict.fromkeys(list(konu["sorgu"]) + (UYKU_SORGU if uyku else GENEL_SORGU)))
+    rng = random.Random(tohum)
+    havuz = []
+    for q in sorgular:
+        try:
+            bulunan = ara(q)
+        except Exception as e:
+            print("arama hatasi:", q, type(e).__name__)
+            continue
+        # alakasiz sonuclari ele; arama kelimesiyle etiketi uyusanlar one gecsin
+        bulunan = [x for x in bulunan if not any(y in x[2] and y not in q.lower() for y in YASAK)]
+        rng.shuffle(bulunan)
+        bulunan.sort(key=lambda x: -sum(k in x[2] for k in q.lower().split()))
+        havuz.append((q, bulunan))
+    yollar, kullanilan = [], set()
+    while len(yollar) < adet and any(liste for _, liste in havuz):
+        for q, liste in havuz:          # her turda her aramadan bir klip
+            while liste and len(yollar) < adet:
+                kimlik, url, _ = liste.pop(0)
+                if kimlik in kullanilan:
+                    continue
+                kullanilan.add(kimlik)
+                p = GECICI / f"klip{len(yollar)}.mp4"
+                try:
+                    indir(url, p)
+                except Exception as e:
+                    print("indirme hatasi:", type(e).__name__)
+                    continue
+                yollar.append(p)
+                print("klip", len(yollar), "->", q)
+                break
+    if not yollar:
+        raise RuntimeError("Uygun video bulunamadi")
+    return yollar
+
+
+def goruntu_yap(klipler, adet, toplam, cikis):
+    uzunluk = (toplam + (adet - 1) * GECIS) / adet
+    filtre = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
+              "scale=1620:2880,eq=saturation=0.55:brightness=-0.08:contrast=1.1,colorbalance=bs=0.12:bm=0.06,vignette=PI/4")
+    parcalar = []
+    for i in range(adet):
+        p = GECICI / f"parca{i}.mp4"
+        # kamera hareketi: yaklas, uzaklas, saga kay, sola kay
+        o = f"min(on/{max(1, round((uzunluk + 0.1) * 30))},1)"
+        z, x = [(f"1+0.18*{o}", "(iw-iw/zoom)/2"), (f"1.18-0.18*{o}", "(iw-iw/zoom)/2"),
+                ("1.18", f"(iw-iw/zoom)*{o}"), ("1.18", f"(iw-iw/zoom)*(1-{o})")][i % 4]
+        hareket = f",zoompan=z='{z}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps=30,setsar=1"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(klipler[i % len(klipler)]),
+             "-t", f"{uzunluk + 0.1:.3f}", "-vf", filtre + hareket, "-an", "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "21", "-pix_fmt", "yuv420p", str(p)])
+        parcalar.append(p)
+    girdiler, fc, onceki = [], [], "[0:v]"
+    for p in parcalar:
+        girdiler += ["-i", str(p)]
+    for i in range(1, adet):
+        fc.append(f"{onceki}[{i}:v]xfade=transition=fade:duration={GECIS}:offset={i * (uzunluk - GECIS):.3f}[x{i}]")
+        onceki = f"[x{i}]"
+    run(["ffmpeg", "-y", "-loglevel", "error"] + girdiler + ["-filter_complex", ";".join(fc), "-map", onceki,
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(cikis)])
 
 
 # ---------------- Altyazi (ASS) ----------------
@@ -164,25 +233,10 @@ def main():
         baslar.append(t); t += s
     toplam = t + SON
 
-    # video parcalari: 2 satir = 1 klip
-    gruplar = [(0, 2), (2, 4), (4, 6)]
-    parcalar = []
-    for gi, (a, b) in enumerate(gruplar):
-        klip = GECICI / f"klip{gi}.mp4"
-        klip_indir(konu["sorgu"][gi % len(konu["sorgu"])], bugun.toordinal() * 10 + gi, klip)
-        bas = 0 if gi > 0 else 0
-        bitis = (baslar[b] if b < len(satirlar) else toplam)
-        baslangic = 0.0 if gi == 0 else baslar[a]
-        uzunluk = bitis - baslangic
-        cikis = GECICI / f"parca{gi}.mp4"
-        filtre = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
-                  "eq=saturation=0.55:brightness=-0.12:contrast=1.1,colorbalance=bs=0.12:bm=0.06,vignette=PI/4,setsar=1")
-        run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(klip), "-t", f"{uzunluk:.3f}",
-             "-vf", filtre, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(cikis)])
-        parcalar.append(cikis)
-    liste = GECICI / "liste.txt"
-    liste.write_text("".join(f"file '{p.name}'\n" for p in parcalar), encoding="utf-8")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(liste), "-c", "copy", str(GECICI / "video.mp4")])
+    # goruntu: yaklasik 5 saniyede bir yeni klip
+    adet = max(2, round(toplam / KLIP_HEDEF))
+    klipler = klipleri_indir(konu, adet, bugun.toordinal())
+    goruntu_yap(klipler, adet, toplam, GECICI / "video.mp4")
 
     altyazi_yaz(satirlar, baslar, sureler_konusma, sureler, GECICI / "altyazi.ass")
 
