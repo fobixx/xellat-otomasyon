@@ -1,0 +1,114 @@
+[
+  {
+    "baslik": "Patlayan kafa sendromu",
+    "satirlar": [
+      "Uyurken kafanın içinde bir patlama sesi duydun mu?",
+      "Buna patlayan kafa sendromu deniyor.",
+      "Ses gerçek değil. Beynin uykuya geçerken yanlış alarm veriyor.",
+      "Genellikle zararsızdır ama çok ürkütücüdür.",
+      "Stres ve uykusuzluk sıklığını artırabilir.",
+      "Sende hiç oldu mu?"
+    ],
+    "sorgu": ["dark bedroom night", "stormy night window rain", "foggy forest night"],
+    "aciklama": "Uykuya dalarken kafanın içinde patlama sesi duymak: patlayan kafa sendromu. Sende hiç oldu mu? 👇",
+    "etiket": "#uyku #patlayankafasendromu #gizem #paranormal #bilgi #gece #uykufelci #ilginçbilgiler"
+  },
+  {
+    "baslik": "Uyku felci",
+    "satirlar": [
+      "Uyandın ama kımıldayamıyorsun.",
+      "Buna uyku felci deniyor.",
+      "Beyin uyanıktır ama kaslar hâlâ uykudaki gibi kilitli kalır.",
+      "Bu sırada odada biri varmış gibi hissedenler çok.",
+      "Genellikle birkaç dakikada geçer ve zararsızdır.",
+      "Sana hiç oldu mu?"
+    ],
+    "sorgu": ["person lying in bed dark", "dark hallway night", "moonlight window curtain night"],
+    "aciklama": "Uyandın ama kımıldayamıyorsun: uyku felci. Sana hiç oldu mu? 👇",
+    "etiket": "#uykufelci #uyku #karabasan #gizem #paranormal #gece #bilgi #ilginçbilgiler"
+  },
+  {
+    "baslik": "Lucid rüya",
+    "satirlar": [
+      "Rüyada olduğunu rüyanın içinde fark ettin mi?",
+      "Buna bilinçli rüya deniyor.",
+      "Beynin rüya sırasında farkındalık kazanır.",
+      "Bazı insanlar rüyayı yönlendirmeyi bile öğrenebilir.",
+      "Rüya günlüğü tutmanın sıklığını artırabileceği söyleniyor.",
+      "Sen hiç denedin mi?"
+    ],
+    "sorgu": ["surreal dream clouds night", "starry night sky timelapse", "slow motion smoke dark"],
+    "aciklama": "Rüyada olduğunu fark etmek: bilinçli rüya. Sen hiç denedin mi? 👇",
+    "etiket": "#lucidrüya #bilinçlirüya #rüya #uyku #gizem #bilgi #beyin #ilginçbilgiler"
+  },
+  {
+    "baslik": "Gece 03:00 fenomeni",
+    "satirlar": [
+      "Gece 03:00'te uyanmanın ürkütücü bir efsanesi var.",
+      "Bazı kültürlerde bu saat doğaüstü olayların saati sayılır.",
+      "Bilim ise başka bir şey söylüyor.",
+      "Uyku hafiflediğinde küçük bir ses bile bizi uyandırabilir.",
+      "Karanlık ve sessizlik düşüncelerimizi büyütür.",
+      "Sen en çok kaçta uyanıyorsun?"
+    ],
+    "sorgu": ["clock night dark room", "empty street night fog", "dark bedroom night"],
+    "aciklama": "Gece 03:00'te uyanmak: efsane mi, bilim mi? Sen en çok kaçta uyanıyorsun? 👇",
+    "etiket": "#gece3 #uyku #gizem #paranormal #efsane #bilgi #uykusuzluk #ilginçbilgiler"
+  },
+  {
+    "baslik": "Hipnagojik halüsinasyonlar",
+    "satirlar": [
+      "Uykuya dalmadan hemen önce bir şey görüp duydun mu?",
+      "Buna hipnagojik halüsinasyon denir.",
+      "Uyanıklıktan uykuya geçerken beyin görüntü ve ses üretebilir.",
+      "Pek çok kişi hayatında en az bir kez yaşar.",
+      "Genellikle tamamen normaldir.",
+      "Sen ne gördün, ne duydun?"
+    ],
+    "sorgu": ["falling asleep eyes closing", "abstract lights dark blur", "dark bedroom night"],
+    "aciklama": "Uykuya dalarken görülen ve duyulan şeyler: hipnagojik halüsinasyon. Sen ne gördün? 👇",
+    "etiket": "#hipnagojik #halüsinasyon #uyku #gizem #beyin #bilgi #gece #ilginçbilgiler"
+  },
+  {
+    "baslik": "Gölge insanlar",
+    "satirlar": [
+      "Gözünün ucunda koyu bir figür gördün mü?",
+      "Buna gölge insanlar deniyor.",
+      "Dünyanın birçok yerinde benzer anlatılar var.",
+      "Uzmanlar çoğu görüşü uyku felci ve halüsinasyonlarla açıklıyor.",
+      "Karanlıkta beynimiz boşlukları kendi doldurur.",
+      "Sen hiç gördün mü?"
+    ],
+    "sorgu": ["shadow figure dark hallway", "dark corridor night", "foggy forest night"],
+    "aciklama": "Gözünün ucunda gördüğün karanlık figür: gölge insanlar. Sen hiç gördün mü? 👇",
+    "etiket": "#gölgeinsanlar #paranormal #gizem #korku #gece #uykufelci #bilgi #ilginçbilgiler"
+  },
+  {
+    "baslik": "Déjà vu",
+    "satirlar": [
+      "Hiç yaşamadığın bir anı daha önce yaşamış gibi hissettin mi?",
+      "Buna déjà vu deniyor.",
+      "Kesin nedeni hâlâ bilinmiyor.",
+      "Bir teoriye göre beyin anıyı yanlış zamana yerleştiriyor.",
+      "Yorgunluk ve stresin sıklığını artırdığı söyleniyor.",
+      "En son ne zaman yaşadın?"
+    ],
+    "sorgu": ["city street night rain", "mirror reflection dark", "slow motion rain window night"],
+    "aciklama": "Daha önce yaşamış gibi hissetmek: déjà vu. En son ne zaman yaşadın? 👇",
+    "etiket": "#dejavu #beyin #gizem #psikoloji #bilgi #gece #paranormal #ilginçbilgiler"
+  },
+  {
+    "baslik": "Uyurgezerlik",
+    "satirlar": [
+      "Bazı insanlar uyurken yürür, konuşur, hatta yemek yer.",
+      "Buna uyurgezerlik denir.",
+      "Derin uykudan kısmen uyanınca ortaya çıkar.",
+      "Kişi çoğu zaman olanları hatırlamaz.",
+      "Uyurgezeri aniden uyandırmak yerine yatağına yönlendirmek önerilir.",
+      "Hiç uyurgezer biriyle karşılaştın mı?"
+    ],
+    "sorgu": ["dark house night hallway", "walking dark corridor night", "dark bedroom night"],
+    "aciklama": "Uyurken yürümek ve konuşmak: uyurgezerlik. Hiç uyurgezer biriyle karşılaştın mı? 👇",
+    "etiket": "#uyurgezerlik #uyku #gizem #gece #bilgi #paranormal #ilginçbilgiler #beyin"
+  }
+]
