@@ -2,7 +2,7 @@ import os, sys, json, random, subprocess, datetime, asyncio
 from pathlib import Path
 
 MOCK = os.environ.get("MOCK") == "1"
-KEY = os.environ.get("PEXELS_API_KEY", "")
+KEY = os.environ.get("PIXABAY_API_KEY", "")
 W, H = 1080, 1920
 BASLANGIC = datetime.date(2026, 12, 17)
 CIKTI, GECICI = Path("cikti"), Path("gecici")
