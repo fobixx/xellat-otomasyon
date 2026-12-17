@@ -9,7 +9,7 @@ BASLANGIC = datetime.date(2026, 12, 17)
 CIKTI, GECICI = Path("cikti"), Path("gecici")
 FONTDIR = "/usr/share/fonts/truetype/dejavu"
 SES = "tr-TR-AhmetNeural"
-BOSLUK, ON, SON = 0.45, 0.5, 1.2
+BOSLUK, ON, SON = 0.15, 0.3, 1.0
 
 
 def run(cmd):
@@ -24,7 +24,7 @@ def sure(path):
 # ---------------- Seslendirme ----------------
 async def _edge(text, path):
     import edge_tts
-    c = edge_tts.Communicate(text, SES, rate="-8%", pitch="-4Hz")
+    c = edge_tts.Communicate(text, SES, rate="+12%", pitch="-4Hz")
     await c.save(str(path))
 
 
