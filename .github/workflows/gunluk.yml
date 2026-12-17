@@ -1,12 +1,3 @@
-Güzel. **Son adım: zamanlayıcıyı değiştir.**
-
-1. [Bu sayfayı aç](https://github.com/fobixx/xellat-otomasyon/edit/main/.github/workflows/gunluk.yml).
-2. Yazının içine tıkla, **Ctrl + A**, sonra **Delete**.
-3. Aşağıdaki kutunun **kopyala** işaretine bas.
-4. Boş yere **Ctrl + V** yap.
-5. **Yeşil düğmeye** bas, açılan pencerede **tekrar** bas.
-
-```yaml
 name: Gunluk Video
 
 on:
@@ -57,6 +48,7 @@ jobs:
         run: python paylas.py
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+
       - name: YouTube'a yukle
         if: ${{ !cancelled() }}
         env:
@@ -79,6 +71,3 @@ jobs:
             --form-string "privacyStatus=public")
           echo "$cevap"
           echo "$cevap" | grep -Eq '"success": ?true'
-```
-
-Bitince **"tamam"** yaz, dosyayı kontrol edeyim.
