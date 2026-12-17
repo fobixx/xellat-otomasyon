@@ -1,3 +1,12 @@
+Güzel. **Son adım: zamanlayıcıyı değiştir.**
+
+1. [Bu sayfayı aç](https://github.com/fobixx/xellat-otomasyon/edit/main/.github/workflows/gunluk.yml).
+2. Yazının içine tıkla, **Ctrl + A**, sonra **Delete**.
+3. Aşağıdaki kutunun **kopyala** işaretine bas.
+4. Boş yere **Ctrl + V** yap.
+5. **Yeşil düğmeye** bas, açılan pencerede **tekrar** bas.
+
+```yaml
 name: Gunluk Video
 
 on:
@@ -48,3 +57,28 @@ jobs:
         run: python paylas.py
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: YouTube'a yukle
+        if: ${{ !cancelled() }}
+        env:
+          KEY: ${{ secrets.UPLOADPOST_KEY }}
+          OLAY: ${{ github.event_name }}
+        run: |
+          gun=$(date -u +%-d)
+          if [ "$OLAY" = "schedule" ] && { [ $gun -gt 28 ] || [ $(( (gun - 1) % 3 )) -ne 0 ]; }; then
+            echo "Bugun YouTube gunu degil."
+            exit 0
+          fi
+          baslik=$(python -c 'print(open("cikti/aciklama.txt",encoding="utf-8").readline().strip()[:95])')
+          cevap=$(curl -sS https://api.upload-post.com/api/upload \
+            -H "Authorization: Apikey $KEY" \
+            -F "video=@cikti/video.mp4" \
+            --form-string "user=default" \
+            --form-string "platform[]=youtube" \
+            --form-string "title=$baslik" \
+            --form-string "description=$(cat cikti/aciklama.txt)" \
+            --form-string "privacyStatus=public")
+          echo "$cevap"
+          echo "$cevap" | grep -Eq '"success": ?true'
+```
+
+Bitince **"tamam"** yaz, dosyayı kontrol edeyim.
