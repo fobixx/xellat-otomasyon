@@ -7,9 +7,19 @@
       "Ses gerçek değil. Beynin uykuya geçerken yanlış alarm veriyor.",
       "Genellikle zararsızdır ama çok ürkütücüdür.",
       "Stres ve uykusuzluk sıklığını artırabilir.",
+      "Kimisi bunu silah sesine, kimisi kapı çarpmasına benzetiyor.",
+      "Bazıları sesle birlikte bir ışık çakması da gördüğünü söylüyor.",
+      "İşin garibi, genellikle hiç acı hissedilmiyor.",
+      "Ama insan kalbi hızla çarparak yataktan fırlayabiliyor.",
+      "Düzenli uyumak bazı kişilerde bu durumu azaltabiliyor.",
+      "Sık tekrarlıyor ya da ağrı yapıyorsa doktora görünmek gerekir.",
       "Sende hiç oldu mu?"
     ],
-    "sorgu": ["dark bedroom night", "stormy night window rain", "foggy forest night"],
+    "sorgu": [
+      "dark bedroom night",
+      "stormy night window rain",
+      "foggy forest night"
+    ],
     "aciklama": "Uykuya dalarken kafanın içinde patlama sesi duymak: patlayan kafa sendromu. Sende hiç oldu mu? 👇",
     "etiket": "#uyku #patlayankafasendromu #gizem #paranormal #bilgi #gece #uykufelci #ilginçbilgiler"
   },
@@ -21,9 +31,19 @@
       "Beyin uyanıktır ama kaslar hâlâ uykudaki gibi kilitli kalır.",
       "Bu sırada odada biri varmış gibi hissedenler çok.",
       "Genellikle birkaç dakikada geçer ve zararsızdır.",
+      "Bağırmak istersin ama sesin bir türlü çıkmaz.",
+      "Bazıları göğsünün üstünde bir ağırlık hissettiğini söylüyor.",
+      "Halk arasında buna karabasan adı veriliyor.",
+      "Aslında rüya uykusunda vücut kendini hareketsiz tutar.",
+      "Sorun, bu kilit açılmadan bilincin uyanmasıdır.",
+      "Düzenli uyku, yaşanma ihtimalini azaltmaya yardımcı olabilir.",
       "Sana hiç oldu mu?"
     ],
-    "sorgu": ["person lying in bed dark", "dark hallway night", "moonlight window curtain night"],
+    "sorgu": [
+      "person lying in bed dark",
+      "dark hallway night",
+      "moonlight window curtain night"
+    ],
     "aciklama": "Uyandın ama kımıldayamıyorsun: uyku felci. Sana hiç oldu mu? 👇",
     "etiket": "#uykufelci #uyku #karabasan #gizem #paranormal #gece #bilgi #ilginçbilgiler"
   },
@@ -35,9 +55,19 @@
       "Beynin rüya sırasında farkındalık kazanır.",
       "Bazı insanlar rüyayı yönlendirmeyi bile öğrenebilir.",
       "Rüya günlüğü tutmanın sıklığını artırabileceği söyleniyor.",
+      "O an her şeyin hayal olduğunu bilirsin.",
+      "Kimileri uçtuğunu, kimileri mekanı değiştirdiğini anlatıyor.",
+      "Bilim insanları bunu uyku laboratuvarlarında gözlemledi.",
+      "Uyuyan kişiler gözlerini oynatarak dışarıya işaret verebildi.",
+      "Gün içinde kendine rüyada mıyım diye sormak bir yöntem.",
+      "Uyanır uyanmaz rüyanı yazmak da hatırlamayı kolaylaştırır.",
       "Sen hiç denedin mi?"
     ],
-    "sorgu": ["surreal dream clouds night", "starry night sky timelapse", "slow motion smoke dark"],
+    "sorgu": [
+      "surreal dream clouds night",
+      "starry night sky timelapse",
+      "slow motion smoke dark"
+    ],
     "aciklama": "Rüyada olduğunu fark etmek: bilinçli rüya. Sen hiç denedin mi? 👇",
     "etiket": "#lucidrüya #bilinçlirüya #rüya #uyku #gizem #bilgi #beyin #ilginçbilgiler"
   },
@@ -49,9 +79,19 @@
       "Bilim ise başka bir şey söylüyor.",
       "Uyku hafiflediğinde küçük bir ses bile bizi uyandırabilir.",
       "Karanlık ve sessizlik düşüncelerimizi büyütür.",
+      "Kimileri buna şeytan saati bile diyor.",
+      "Oysa gecenin ikinci yarısında uyku daha yüzeysel hale gelir.",
+      "Rüya gördüğümüz evreler de bu saatlerde uzar.",
+      "Kısa uyanışlar aslında oldukça normaldir.",
+      "Saate bakıp endişelenmek tekrar uyumayı zorlaştırır.",
+      "Uyuyamıyorsan bir süre kalkıp sakin bir şey yapabilirsin.",
       "Sen en çok kaçta uyanıyorsun?"
     ],
-    "sorgu": ["clock night dark room", "empty street night fog", "dark bedroom night"],
+    "sorgu": [
+      "clock night dark room",
+      "empty street night fog",
+      "dark bedroom night"
+    ],
     "aciklama": "Gece 03:00'te uyanmak: efsane mi, bilim mi? Sen en çok kaçta uyanıyorsun? 👇",
     "etiket": "#gece3 #uyku #gizem #paranormal #efsane #bilgi #uykusuzluk #ilginçbilgiler"
   },
@@ -63,9 +103,19 @@
       "Uyanıklıktan uykuya geçerken beyin görüntü ve ses üretebilir.",
       "Pek çok kişi hayatında en az bir kez yaşar.",
       "Genellikle tamamen normaldir.",
+      "Birinin adını seslendiğini duyduğunu sananlar var.",
+      "Kimisi renkli şekiller, kimisi yabancı yüzler görüyor.",
+      "Bazen de boşluğa düşüyormuş gibi bir sarsıntı yaşanır.",
+      "O sırada beyin yarı uyanık, yarı rüyadadır.",
+      "Yorgunluk ve düzensiz uyku bunları artırabilir.",
+      "Gündüz de oluyorsa bir uzmana danışmak iyi olur.",
       "Sen ne gördün, ne duydun?"
     ],
-    "sorgu": ["falling asleep eyes closing", "abstract lights dark blur", "dark bedroom night"],
+    "sorgu": [
+      "falling asleep eyes closing",
+      "abstract lights dark blur",
+      "dark bedroom night"
+    ],
     "aciklama": "Uykuya dalarken görülen ve duyulan şeyler: hipnagojik halüsinasyon. Sen ne gördün? 👇",
     "etiket": "#hipnagojik #halüsinasyon #uyku #gizem #beyin #bilgi #gece #ilginçbilgiler"
   },
@@ -77,9 +127,19 @@
       "Dünyanın birçok yerinde benzer anlatılar var.",
       "Uzmanlar çoğu görüşü uyku felci ve halüsinasyonlarla açıklıyor.",
       "Karanlıkta beynimiz boşlukları kendi doldurur.",
+      "Başını çevirdiğin anda ise orada kimse yoktur.",
+      "Gözümüzün kenarı ayrıntıları net olarak seçemez.",
+      "Beyin belirsiz bir lekeyi insan şekline benzetebilir.",
+      "Atalarımız için tehlikeyi erken fark etmek hayatiydi.",
+      "Uykusuzluk ve korku bu yanılgıyı güçlendirebilir.",
+      "Sık sık görüyorsan bunu bir doktorla konuşmalısın.",
       "Sen hiç gördün mü?"
     ],
-    "sorgu": ["shadow figure dark hallway", "dark corridor night", "foggy forest night"],
+    "sorgu": [
+      "shadow figure dark hallway",
+      "dark corridor night",
+      "foggy forest night"
+    ],
     "aciklama": "Gözünün ucunda gördüğün karanlık figür: gölge insanlar. Sen hiç gördün mü? 👇",
     "etiket": "#gölgeinsanlar #paranormal #gizem #korku #gece #uykufelci #bilgi #ilginçbilgiler"
   },
@@ -91,9 +151,19 @@
       "Kesin nedeni hâlâ bilinmiyor.",
       "Bir teoriye göre beyin anıyı yanlış zamana yerleştiriyor.",
       "Yorgunluk ve stresin sıklığını artırdığı söyleniyor.",
+      "Kelime Fransızcada daha önce görülmüş demektir.",
+      "His genellikle yalnızca birkaç saniye sürer.",
+      "Pek çok insan bunu hayatında en az bir kez yaşar.",
+      "Gençlerde yaşlılara göre daha sık bildiriliyor.",
+      "Başka bir teoriye göre ortam eski bir anıya benziyor.",
+      "Çok sık ve uzun yaşanıyorsa doktora başvurmak gerekir.",
       "En son ne zaman yaşadın?"
     ],
-    "sorgu": ["city street night rain", "mirror reflection dark", "slow motion rain window night"],
+    "sorgu": [
+      "city street night rain",
+      "mirror reflection dark",
+      "slow motion rain window night"
+    ],
     "aciklama": "Daha önce yaşamış gibi hissetmek: déjà vu. En son ne zaman yaşadın? 👇",
     "etiket": "#dejavu #beyin #gizem #psikoloji #bilgi #gece #paranormal #ilginçbilgiler"
   },
@@ -105,9 +175,19 @@
       "Derin uykudan kısmen uyanınca ortaya çıkar.",
       "Kişi çoğu zaman olanları hatırlamaz.",
       "Uyurgezeri aniden uyandırmak yerine yatağına yönlendirmek önerilir.",
+      "Gözleri açık olabilir ama bakışları boştur.",
+      "Çocuklarda yetişkinlere göre çok daha sık görülür.",
+      "Çoğu çocuk büyüdükçe bu durumdan kurtulur.",
+      "Uykusuzluk, ateş ve stres tetikleyebilir.",
+      "Kapı ve pencereleri güvenceye almak kazaları önleyebilir.",
+      "Tehlikeli davranışlar varsa mutlaka doktora danışılmalı.",
       "Hiç uyurgezer biriyle karşılaştın mı?"
     ],
-    "sorgu": ["dark house night hallway", "walking dark corridor night", "dark bedroom night"],
+    "sorgu": [
+      "dark house night hallway",
+      "walking dark corridor night",
+      "dark bedroom night"
+    ],
     "aciklama": "Uyurken yürümek ve konuşmak: uyurgezerlik. Hiç uyurgezer biriyle karşılaştın mı? 👇",
     "etiket": "#uyurgezerlik #uyku #gizem #gece #bilgi #paranormal #ilginçbilgiler #beyin"
   }
