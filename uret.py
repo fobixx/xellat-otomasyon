@@ -45,6 +45,34 @@ def seslendir(text, path):
     gTTS(text, lang="tr").save(str(path))
 
 
+# ---------------- Klon ses (XTTS) ----------------
+KLON_PERDE = 1.03   # 1.0 = ayni, >1 biraz ince
+CILA = ("highpass=f=70,lowpass=f=11000,equalizer=f=3500:t=q:w=1.2:g=-2,"
+        "acompressor=threshold=-20dB:ratio=3:attack=15:release=200")
+
+
+def klon_dene(satirlar, yollar):
+    """Hepsi klonla okunur ya da hic biri: basarisizsa False doner (Ahmet sesine geri dusulur)."""
+    if MOCK or os.environ.get("KLON") != "1" or not Path("ornek_ses.mp3").exists():
+        return False
+    try:
+        os.environ["COQUI_TOS_AGREED"] = "1"
+        from TTS.api import TTS
+        tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2", gpu=False)
+        for s, p in zip(satirlar, yollar):
+            ham = GECICI / (p.stem + "_ham.wav")
+            tts.tts_to_file(text=s, speaker_wav="ornek_ses.mp3", language="tr", file_path=str(ham),
+                            temperature=0.55, top_k=30, top_p=0.8, repetition_penalty=5.0, speed=1.0)
+            perde = f"asetrate=24000*{KLON_PERDE},aresample=24000,atempo={1 / KLON_PERDE:.4f},"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ham), "-af", perde + CILA,
+                 "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", str(p)])
+        print("Klon ses kullanildi")
+        return True
+    except Exception as e:
+        print("Klon ses olmadi, Ahmet sesine donuluyor:", type(e).__name__, e)
+        return False
+
+
 # ---------------- Video klipleri ----------------
 GECIS = 0.4          # klipler arasi yumusak gecis (saniye)
 KLIP_HEDEF = 5.0     # her klip yaklasik kac saniye gorunsun
@@ -221,12 +249,11 @@ def main():
     CIKTI.mkdir(exist_ok=True); GECICI.mkdir(exist_ok=True)
 
     satirlar = konu["satirlar"]
-    sesler, sureler_konusma = [], []
-    for i, s in enumerate(satirlar):
-        p = GECICI / f"ses{i}.mp3"
-        seslendir(s, p)
-        sesler.append(p)
-        sureler_konusma.append(sure(p))
+    sesler = [GECICI / f"ses{i}.mp3" for i in range(len(satirlar))]
+    if not klon_dene(satirlar, sesler):
+        for s, p in zip(satirlar, sesler):
+            seslendir(s, p)
+    sureler_konusma = [sure(p) for p in sesler]
     sureler = [k + BOSLUK for k in sureler_konusma]
     baslar, t = [], ON
     for s in sureler:
