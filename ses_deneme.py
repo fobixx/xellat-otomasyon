@@ -13,7 +13,7 @@ tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2", gpu=False)
 parcalar = []
 for i, cumle in enumerate(re.split(r"(?<=[.?!])\s+", METIN)):
     p = CIKTI / f"p{i}.wav"
-    tts.tts_to_file(text=cumle, speaker_wav="ornek_ses.mp3", language="tr", file_path=str(p),
+    tts.tts_to_file(text=cumle, speaker_wav="ornek_ses.wav", language="tr", file_path=str(p),
                     temperature=0.55, top_k=30, top_p=0.8, repetition_penalty=5.0, speed=1.0)
     parcalar.append(p)
 liste = CIKTI / "liste.txt"
