@@ -1,0 +1,29 @@
+name: Ses denemesi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install coqui-tts
+      - name: Sesi dene
+        run: python ses_deneme.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ses-ornekleri
+          path: |
+            cikti_ses/1_aynen.mp3
+            cikti_ses/2_biraz_kalin.mp3
+            cikti_ses/3_biraz_ince.mp3
