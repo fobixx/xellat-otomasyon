@@ -1,3 +1,12 @@
+Tamam, daha basit yapalım. Dosyanın **tamamını** yenisiyle değiştireceksin.
+
+1. [Bu sayfayı aç](https://github.com/fobixx/xellat-otomasyon/edit/main/.github/workflows/ses-deneme.yml).
+2. Yazının içine bir kere tıkla, **Ctrl + A** yap, **Delete** tuşuna bas. Sayfa boşalsın.
+3. Aşağıdaki kutunun **sağ üstündeki kopyala işaretine** bas. Kutunun dışındaki yazıyı **kopyalama**.
+4. Boş sayfaya **Ctrl + V** yap.
+5. Sağ üstteki **yeşil düğmeye** bas, açılan pencerede **yeşil düğmeye** tekrar bas.
+
+```yaml
 name: Ses denemesi
 
 on:
@@ -16,8 +25,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install "coqui-tts[codec]"
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install coqui-tts torch==2.8.0 torchaudio==2.8.0
+          ffmpeg -y -loglevel error -i ornek_ses.mp3 -ac 1 -ar 24000 ornek_ses.wav
       - name: Sesi dene
         run: python ses_deneme.py
       - uses: actions/upload-artifact@v4
@@ -27,3 +37,6 @@ jobs:
             cikti_ses/1_aynen.mp3
             cikti_ses/2_biraz_kalin.mp3
             cikti_ses/3_biraz_ince.mp3
+```
+
+Bitince **"tamam"** yaz, dosyayı kontrol edeyim.
