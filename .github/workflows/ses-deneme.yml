@@ -17,7 +17,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install coqui-tts
+          pip install "coqui-tts[codec]"
       - name: Sesi dene
         run: python ses_deneme.py
       - uses: actions/upload-artifact@v4
