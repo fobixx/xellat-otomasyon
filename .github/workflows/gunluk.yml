@@ -21,9 +21,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install edge-tts gTTS requests
+      - name: Klon ses icin kur (olmazsa Ahmet sesi kullanilir)
+        continue-on-error: true
+        run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install coqui-tts torch==2.8.0 torchaudio==2.8.0
+          ffmpeg -y -loglevel error -i ornek_ses.mp3 -ac 1 -ar 24000 ornek_ses.wav
+      - name: Ses modelini hatirla
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/tts
+          key: xtts-v2
       - name: Videoyu uret
         run: python uret.py
         env:
+          KLON: "1"
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       - name: Videoyu kaydet
         uses: actions/upload-artifact@v4
