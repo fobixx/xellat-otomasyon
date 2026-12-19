@@ -47,13 +47,14 @@ def seslendir(text, path):
 
 # ---------------- Klon ses (XTTS) ----------------
 KLON_PERDE = 1.03   # 1.0 = ayni, >1 biraz ince
+KLON_HIZ = 1.15     # 1.0 = ayni hiz, >1 daha hizli
 CILA = ("highpass=f=70,lowpass=f=11000,equalizer=f=3500:t=q:w=1.2:g=-2,"
         "acompressor=threshold=-20dB:ratio=3:attack=15:release=200")
 
 
 def klon_dene(satirlar, yollar):
     """Hepsi klonla okunur ya da hic biri: basarisizsa False doner (Ahmet sesine geri dusulur)."""
-    if MOCK or os.environ.get("KLON") != "1" or not Path("ornek_ses.mp3").exists():
+    if MOCK or os.environ.get("KLON") != "1" or not Path("ornek_ses.wav").exists():
         return False
     try:
         os.environ["COQUI_TOS_AGREED"] = "1"
@@ -61,9 +62,9 @@ def klon_dene(satirlar, yollar):
         tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2", gpu=False)
         for s, p in zip(satirlar, yollar):
             ham = GECICI / (p.stem + "_ham.wav")
-            tts.tts_to_file(text=s, speaker_wav="ornek_ses.mp3", language="tr", file_path=str(ham),
+            tts.tts_to_file(text=s, speaker_wav="ornek_ses.wav", language="tr", file_path=str(ham),
                             temperature=0.55, top_k=30, top_p=0.8, repetition_penalty=5.0, speed=1.0)
-            perde = f"asetrate=24000*{KLON_PERDE},aresample=24000,atempo={1 / KLON_PERDE:.4f},"
+            perde = f"asetrate=24000*{KLON_PERDE},aresample=24000,atempo={KLON_HIZ / KLON_PERDE:.4f},"
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ham), "-af", perde + CILA,
                  "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", str(p)])
         print("Klon ses kullanildi")
