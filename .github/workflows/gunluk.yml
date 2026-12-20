@@ -68,7 +68,11 @@ jobs:
           OLAY: ${{ github.event_name }}
         run: |
           gun=$(date -u +%-d)
-          if [ "$OLAY" = "schedule" ] && { [ $gun -gt 28 ] || [ $(( (gun - 1) % 3 )) -ne 0 ]; }; then
+          if [ "$OLAY" != "schedule" ]; then
+            echo "El ile calistirma: YouTube'a yuklenmez."
+            exit 0
+          fi
+          if [ $gun -gt 28 ] || [ $(( (gun - 1) % 3 )) -ne 0 ]; then
             echo "Bugun YouTube gunu degil."
             exit 0
           fi
